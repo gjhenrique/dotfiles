@@ -1,3 +1,5 @@
+;;; init.el --- Emacs configuration -*- lexical-binding: t; -*-
+
 (setq straight-cache-autoloads nil)
 
 (defvar bootstrap-version)
@@ -54,6 +56,12 @@
 (use-package straight
   :custom
   (straight-use-package-by-default t))
+
+;; Magit and Transient need this even when Straight's cached dependency
+;; lists predate their use of cond-let.  Load it before any Magit consumers.
+(use-package cond-let
+  :straight (:host github :repo "tarsius/cond-let")
+  :demand t)
 
 (use-package dash)
 
@@ -252,6 +260,12 @@
   :mode "\\.ts\\'"
   :hook (typescript-ts-mode . typescript-format-on-save-mode)
   :config
+  ;; Emacs 31 names the legacy mode as an extra parent.  When that mode
+  ;; isn't installed, give it the JS ancestry also used by its snippets.
+  (when (and (fboundp 'derived-mode-add-parents)
+             (not (fboundp 'typescript-mode)))
+    (require 'js)
+    (derived-mode-add-parents 'typescript-mode '(js-mode)))
   (reformatter-define
    typescript-format
    :program "npx"
@@ -324,8 +338,7 @@
 	     pytest-pdb-module))
 
 (use-package groovy-mode
-  :mode ("\\.groovy\\'")
-  :hook (groovy-mode . jenkinsfile-mode))
+  :mode ("\\.groovy\\'"))
 
 (use-package lua-mode
   :commands (lua-mode)
@@ -509,7 +522,8 @@
 
 (use-package org
   :mode (("\\.org\\'" . org-mode))
-  :straight nil
+  ;; Also use built-in Org when it is requested by org-present.
+  :straight (:type built-in)
   :custom
   (org-startup-truncated nil)
   (org-startup-folded t))
@@ -544,6 +558,12 @@
 
 (setq +dark-theme 'doom-tomorrow-night)
 (setq +light-theme 'doom-ayu-light)
+
+;; The pinned doom-themes makes this empty face inherit from the non-empty
+;; face, while Emacs 31 defines the reverse inheritance when Gnus loads.
+;; Override it before loading either theme so Org's ol-gnus can load too.
+(custom-set-faces
+ '(gnus-group-news-low-empty ((t (:inherit gnus-group-mail-1-empty :weight normal)))))
 
 (load-theme +dark-theme t)
 
