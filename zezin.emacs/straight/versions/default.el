@@ -3,7 +3,7 @@
  ("amx" . "5b3aa1aae84f4a225cb8d26ab79a32f97693f023")
  ("annalist.el" . "e1ef5dad75fa502d761f70d9ddf1aeb1c423f41d")
  ("avy" . "933d1f36cca0f71e4acb5fac707e9ae26c536264")
- ("browse-at-remote" . "76aa27dfd469fcae75ed7031bb73830831aaccbf")
+ ("browse-at-remote" . "27b17cc63b9f9dca893425908373251eb9b10f44")
  ("cape" . "f72ebcaeff4252ca0d7a9ac4636d8db0fdf54c55")
  ("closql" . "dc7924c1d206483a2555a98470c96fadf419f32d")
  ("compat" . "2aee8353772745bb18db1ca63729a7f5ea572a74")

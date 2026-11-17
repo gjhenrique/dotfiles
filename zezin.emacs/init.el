@@ -376,7 +376,9 @@
   :commands (browse-at-remote)
   :config
   (add-to-list 'browse-at-remote-remote-type-regexps
-	       '(:host "^gitlab\\.freedesktop\\.org" :type "gitlab")))
+	       '(:host "^gitlab\\.freedesktop\\.org" :type "gitlab"))
+  (add-to-list 'browse-at-remote-remote-type-regexps
+               '(:host "^github\\.com-me$" :type "github" :actual-host "github.com")))
 
 (use-package git-gutter
   :hook ((prog-mode . git-gutter-mode)
